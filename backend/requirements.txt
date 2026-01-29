@@ -1,0 +1,16 @@
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.5.0
+pydantic-settings==2.1.0
+python-dotenv==1.0.0
+qdrant-client==1.16.2
+langchain==0.1.7
+langchain-community==0.0.20
+langchain-google-genai==0.0.8
+google-generativeai==0.3.2
+sentence-transformers==2.7.0
+numpy==1.24.3
+python-multipart==0.0.6
+httpx==0.25.1
+huggingface-hub==0.21.0
+markdown==3.5.1

@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  gateway:
+    build: .
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ERPAssistant__BaseUrl=http://api:8000
+    depends_on:
+      - api
+    networks:
+      - erp_network
+
+  api:
+    image: erp-assistant:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - QDRANT_HOST=qdrant
+      - QDRANT_PORT=6333
+      - DEBUG=false
+    depends_on:
+      - qdrant
+    networks:
+      - erp_network
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    networks:
+      - erp_network
+
+volumes:
+  qdrant_storage:
+
+networks:
+  erp_network:
+    driver: bridge
